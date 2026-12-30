@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Care Clinic - Rate List</title>
+<meta name="description" content="Demo Care Clinic rate list (fictional sample data).">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="demo-banner" role="note">
+  <strong id="demoBanner">DEMO - SAMPLE DATA ONLY</strong>
+  <span id="demoBannerSub"></span>
+</div>
+
+<div class="langbar no-print" role="group" aria-label="Language">
+  <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+  <button type="button" class="lang-btn" data-lang="mr" aria-pressed="false">मराठी</button>
+  <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+</div>
+
+<header class="clinic-header">
+  <h1 id="clinicName">Demo Care Clinic</h1>
+  <p class="tagline" id="clinicTagline"></p>
+  <p><span class="field-label" id="addressLabel"></span> <span id="clinicAddress"></span></p>
+  <p><span class="field-label" id="timingsLabel"></span> <span id="clinicTimings"></span></p>
+  <p class="phone-line"><span id="phoneDisplay"></span></p>
+
+  <div class="action-buttons no-print">
+    <a class="btn btn-call" id="btnCall" href="#" aria-disabled="true"></a>
+    <a class="btn btn-whatsapp" id="btnWhatsapp" href="#" target="_blank" rel="noopener" aria-disabled="true"></a>
+    <a class="btn btn-directions" id="btnDirections" href="#" target="_blank" rel="noopener"></a>
+  </div>
+  <p class="demo-disabled-note" id="demoDisabledNote" role="status" hidden></p>
+</header>
+
+<main>
+
+  <section id="rateSection" aria-labelledby="rateTitle">
+    <!-- Print-only heading: clean A4 header for the printed rate list -->
+    <div class="print-only print-clinic-head">
+      <p class="print-clinic-name" id="pClinicName"></p>
+      <p id="pClinicMeta"></p>
+      <h2 id="pRateTitle"></h2>
+    </div>
+
+    <div class="section-head no-print">
+      <h2 id="rateTitle">Rate List</h2>
+      <p class="updated-line"><span id="lastUpdatedLabel"></span>: <span id="lastUpdatedDate"></span></p>
+    </div>
+
+    <div class="no-print">
+      <label class="search-label" for="searchInput" id="searchLabel">Search services</label>
+      <input type="search" id="searchInput" autocomplete="off">
+    </div>
+
+    <p class="print-updated print-only"><span id="pLastUpdated"></span></p>
+
+    <div id="ratesContainer"></div>
+    <p id="noResults" class="no-results" hidden></p>
+
+    <div class="print-actions no-print">
+      <button type="button" class="btn btn-print" id="btnPrintRates"></button>
+      <a class="btn btn-poster" id="posterLink" href="poster.html"></a>
+    </div>
+    <p class="hint no-print" id="posterHint"></p>
+  </section>
+
+  <section class="no-print" aria-labelledby="doctorsTitle">
+    <h2 id="doctorsTitle">Our Doctors</h2>
+    <div id="doctorsList" class="doctor-list"></div>
+  </section>
+
+  <section class="no-print" aria-labelledby="patientInfoTitle">
+    <h2 id="patientInfoTitle">Patient Information</h2>
+
+    <article class="info-card">
+      <h3 id="patientRightsTitle"></h3>
+      <p class="sample-badge" id="rightsBadge"></p>
+      <p id="rightsText"></p>
+    </article>
+
+    <article class="info-card">
+      <h3 id="requestRecordsTitle"></h3>
+      <p class="sample-badge" id="billBadge"></p>
+      <p id="billText"></p>
+    </article>
+  </section>
+
+</main>
+
+<footer class="no-print">
+  <p id="footerNote"></p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

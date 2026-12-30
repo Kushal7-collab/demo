@@ -1,0 +1,265 @@
+/* Demo Care Clinic - mobile-first, no external fonts or images (fast on slow networks) */
+* { box-sizing: border-box; }
+
+html {
+  font-size: 18px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Nirmala UI", Arial, sans-serif;
+  line-height: 1.55;
+  color: #1f2937;
+  background: #f4f7f6;
+}
+
+/* ---------- Demo banner (visible on screen AND in print) ---------- */
+.demo-banner {
+  background: #f59e0b;
+  color: #231300;
+  text-align: center;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  border-bottom: 3px solid #92400e;
+}
+.demo-banner strong { display: block; font-size: 1.05rem; letter-spacing: 0.04em; }
+
+/* ---------- Header ---------- */
+.clinic-header {
+  background: #0f766e;
+  color: #ffffff;
+  padding: 0.7rem 1rem 0.75rem;
+  font-size: 0.97rem;
+  line-height: 1.45;
+}
+.clinic-header h1 { margin: 0; font-size: 1.45rem; line-height: 1.2; }
+.clinic-header p { margin: 0 0 0.3rem; }
+.clinic-header .tagline { font-size: 1.05rem; font-weight: 600; color: #ccfbf1; margin-bottom: 0.45rem; }
+.field-label { font-weight: 700; color: #99f6e4; }
+.phone-line { font-weight: 700; font-size: 1.05rem; }
+
+.action-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.55rem;
+}
+.clinic-header .btn { font-size: 0.95rem; padding: 0.45rem 0.3rem; line-height: 1.25; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 0.6rem;
+  border: 2px solid transparent;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  line-height: 1.3;
+}
+.btn-call { background: #ffffff; color: #115e59; }
+.btn-whatsapp { background: #128c4a; color: #ffffff; }
+.btn-directions { background: #134e4a; color: #ffffff; border-color: #5eead4; }
+.btn.is-disabled { opacity: 0.6; cursor: not-allowed; }
+.clinic-header .demo-disabled-note {
+  background: #ffffff;
+  color: #92400e;
+  font-weight: 700;
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.7rem;
+  margin: 0.55rem 0 0;
+}
+.btn-print { background: #0f766e; color: #ffffff; }
+.btn-poster { background: #ffffff; color: #115e59; border-color: #0f766e; }
+
+.btn:focus-visible, .lang-btn:focus-visible, a:focus-visible, input:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* ---------- Language bar ---------- */
+.langbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.45rem 0.8rem;
+  background: #ffffff;
+  border-bottom: 2px solid #ccfbf1;
+}
+.lang-btn {
+  flex: 1;
+  min-height: 2.4rem;
+  padding: 0.35rem 0.4rem;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+  border-radius: 0.6rem;
+  border: 2px solid #0f766e;
+  background: #ffffff;
+  color: #115e59;
+  cursor: pointer;
+}
+.lang-btn[aria-pressed="true"] { background: #0f766e; color: #ffffff; }
+
+/* ---------- Main layout ---------- */
+main { max-width: 880px; margin: 0 auto; padding: 0.75rem 1rem 1rem; }
+section { margin-bottom: 2rem; }
+h2 { font-size: 1.4rem; margin: 0 0 0.25rem; color: #115e59; }
+h3 { font-size: 1.2rem; margin: 0 0 0.4rem; }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.7rem; }
+.updated-line { margin: 0 0 0.7rem; color: #4b5563; font-weight: 600; font-size: 0.92rem; }
+
+.search-label { display: block; font-weight: 700; margin-bottom: 0.3rem; }
+#searchInput {
+  width: 100%;
+  font-size: 1.05rem;
+  font-family: inherit;
+  padding: 0.6rem 0.7rem;
+  border: 2px solid #9ca3af;
+  border-radius: 0.6rem;
+  background: #ffffff;
+  color: #1f2937;
+}
+.print-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.6rem; }
+.print-actions .btn { font-size: 0.9rem; }
+.hint { color: #4b5563; font-size: 0.9rem; margin: 0.4rem 0 0; }
+
+/* ---------- Rate tables ---------- */
+.rate-group { margin-bottom: 1.1rem; }
+.rate-group h3 {
+  background: #ccfbf1;
+  color: #134e4a;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.5rem;
+  margin-bottom: 0;
+}
+table { width: 100%; border-collapse: collapse; background: #ffffff; }
+th, td { padding: 0.65rem 0.7rem; text-align: left; vertical-align: top; border-bottom: 1px solid #e5e7eb; }
+thead th { background: #f9fafb; color: #374151; font-size: 0.95rem; }
+td.price, th.price { text-align: right; white-space: nowrap; width: 5.2em; font-weight: 700; }
+.no-results { background: #ffffff; padding: 1rem; border-radius: 0.6rem; font-weight: 600; }
+
+/* ---------- Doctors & patient info ---------- */
+.doctor-list { display: grid; gap: 0.8rem; }
+.doctor-card, .info-card {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 0.7rem;
+  padding: 0.9rem 1rem;
+}
+.doctor-card p { margin: 0.2rem 0; }
+.doctor-name { font-size: 1.2rem; font-weight: 800; color: #111827; }
+.sample-badge {
+  display: inline-block;
+  background: #fef3c7;
+  border: 2px dashed #b45309;
+  color: #92400e;
+  font-weight: 800;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.4rem;
+  margin: 0 0 0.6rem;
+}
+.info-card { margin-bottom: 1rem; }
+.info-card p:last-child { margin-bottom: 0; }
+
+footer {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+  color: #4b5563;
+  font-size: 0.95rem;
+}
+
+/* ---------- Small screens: compact banner (title only) so prices show sooner ---------- */
+@media screen and (max-width: 480px) {
+  .demo-banner { padding: 0.35rem 0.8rem; }
+  .demo-banner #demoBannerSub { display: none; }
+  .langbar { padding: 0.35rem 0.8rem; }
+  .lang-btn { min-height: 2.45rem; }
+  .clinic-header .btn { min-height: 2.5rem; }
+  main { padding-top: 0.5rem; }
+  #rateTitle { font-size: 1.3rem; }
+  .section-head .updated-line { margin-bottom: 0.5rem; font-size: 0.88rem; white-space: nowrap; }
+  #searchInput { padding: 0.5rem 0.7rem; }
+  .rate-group h3 { padding: 0.35rem 0.7rem; font-size: 1.1rem; }
+  th, td { padding: 0.45rem 0.7rem; }
+}
+
+.print-only { display: none; }
+
+/* ---------- Poster page ---------- */
+.poster-wrap { max-width: 800px; margin: 0 auto; padding: 1rem; }
+.poster-sheet {
+  background: #ffffff;
+  border: 4px solid #0f766e;
+  border-radius: 0.8rem;
+  padding: 1.6rem 1.2rem;
+  text-align: center;
+}
+.poster-sheet h1 { font-size: 2.2rem; margin: 0.2rem 0; color: #115e59; line-height: 1.2; }
+.poster-sheet .tagline { color: #0f766e; margin: 0 0 1rem; }
+.poster-title { font-size: 1.9rem; font-weight: 800; margin: 0.8rem 0 0.3rem; }
+.poster-sub { font-size: 1.15rem; margin: 0 0 1.1rem; }
+.qr-box { display: flex; justify-content: center; margin: 0.5rem auto 1rem; }
+.qr-box img, .qr-box canvas { max-width: 100%; height: auto; }
+.qr-fallback { font-weight: 700; word-break: break-all; }
+.poster-url { font-size: 1.1rem; font-weight: 700; word-break: break-all; margin: 0.3rem 0 1rem; }
+.poster-meta { margin: 0.3rem 0; }
+.poster-actions { display: grid; gap: 0.6rem; margin-top: 1rem; }
+.poster-demo-note {
+  background: #f59e0b; color: #231300; font-weight: 800;
+  padding: 0.5rem 0.8rem; border-radius: 0.5rem; margin-bottom: 1rem;
+}
+
+@media (min-width: 640px) {
+  .action-buttons { grid-template-columns: repeat(3, 1fr); }
+  .btn-directions { grid-column: auto; }
+  .print-actions { grid-template-columns: 1fr 1fr; }
+  .doctor-list { grid-template-columns: 1fr 1fr; }
+  .poster-actions { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- Print: clean A4 rate list (and A4 poster) ---------- */
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  html { font-size: 12pt; }
+  body { background: #ffffff; color: #000000; }
+  .no-print, .clinic-header, .langbar, footer { display: none !important; }
+  .print-only { display: block; }
+
+  .demo-banner {
+    background: #ffffff; color: #000000;
+    border: 2pt solid #000000; padding: 4pt 8pt; margin-bottom: 8pt;
+  }
+  /* Poster page: the sheet carries its own DEMO note, so the page-level
+     banner is hidden in print - exactly one banner on the printed poster. */
+  body.poster-page .demo-banner { display: none; }
+  .print-clinic-head { text-align: center; margin-bottom: 10pt; }
+  .print-clinic-name { font-size: 20pt; font-weight: 800; margin: 0; }
+  .print-clinic-head h2 { color: #000000; font-size: 16pt; margin: 6pt 0 0; }
+  .print-updated { font-weight: 700; margin: 0 0 8pt; }
+
+  main { max-width: none; padding: 0; }
+  section { margin-bottom: 0; }
+  .rate-group { margin-bottom: 14pt; }
+  .rate-group h3 { background: #ffffff; border-bottom: 1.5pt solid #000000; border-radius: 0; padding: 2pt 0; }
+  table { background: #ffffff; }
+  thead th { background: #ffffff; }
+  th, td { border-bottom: 0.5pt solid #999999; padding: 4pt 6pt; }
+  tr { page-break-inside: avoid; }
+  .rate-group h3 { break-after: avoid; }
+
+  /* Poster page prints the sheet edge-to-edge */
+  .poster-wrap { max-width: none; padding: 0; }
+  .poster-sheet { border-width: 3pt; border-radius: 0; }
+  .poster-sheet h1 { font-size: 30pt; }
+  .poster-title { font-size: 26pt; }
+}

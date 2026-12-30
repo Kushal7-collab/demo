@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Care Clinic - Poster</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="poster-page">
+
+<div class="demo-banner" role="note">
+  <strong id="demoBanner">DEMO - SAMPLE DATA ONLY</strong>
+  <span id="demoBannerSub"></span>
+</div>
+
+<main class="poster-wrap">
+  <div class="poster-sheet" id="posterSheet">
+    <p class="poster-demo-note" id="posterDemoNote"></p>
+    <h1 id="clinicName">Demo Care Clinic</h1>
+    <p class="tagline" id="clinicTagline"></p>
+    <p class="poster-title" id="posterTitle"></p>
+    <p class="poster-sub" id="posterSub"></p>
+
+    <div class="qr-box" id="qrBox"></div>
+    <p class="qr-fallback" id="qrFallback" hidden></p>
+
+    <p class="poster-meta" id="posterOrVisitLabel"></p>
+    <p class="poster-url" id="posterUrl"></p>
+
+    <p class="poster-meta"><strong id="posterAddressLabel"></strong><br><span id="posterAddress"></span></p>
+    <p class="poster-meta"><strong id="posterTimingsLabel"></strong><br><span id="posterTimings"></span></p>
+    <p class="poster-meta"><strong id="posterPhone"></strong></p>
+  </div>
+
+  <div class="poster-actions no-print">
+    <button type="button" class="btn btn-print" id="btnPrintPoster"></button>
+    <a class="btn btn-poster" id="backLink" href="index.html"></a>
+  </div>
+  <p class="hint no-print" id="printHint"></p>
+</main>
+
+<script src="data.js"></script>
+<script src="vendor/qrcode.min.js"></script>
+<script src="poster.js"></script>
+</body>
+</html>
