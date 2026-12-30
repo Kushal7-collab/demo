@@ -11,7 +11,7 @@ window.CLINIC_DATA = {
   /* Live website address (used for the poster QR code).
      Replace this placeholder with the real deployed URL, e.g.
      "https://yourclinic.github.io/" (GitHub Pages) - see README.md. */
-  siteUrl: "https://example.github.io/demo-care-clinic/",
+  siteUrl: "https://Kushal7-collab.github.io/demo/",
 
   /* Google Maps link opened by the Directions button. */
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Demo+Care+Clinic+Pune+Maharashtra",
